@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanilla Client</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #fffbf5;
+    --orange-light: #fff3e0;
+    --orange-mid: #f4a460;
+    --orange-deep: #e08030;
+    --orange-dark: #c0622a;
+    --text: #2a1a0a;
+    --muted: #a07850;
+    --border: #f0d0a0;
+  }
+  body { background: var(--cream); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,251,245,0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--orange-dark); cursor: pointer; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; transition: color 0.2s; cursor: pointer; }
+  .nav-links a:hover { color: var(--orange-dark); }
+
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center; padding: 120px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% -10%, #ffd9a0 0%, transparent 70%);
+  }
+  .hero-tag {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 14px; font-size: 11px; font-weight: 600;
+    color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 40px; background: rgba(255,255,255,0.6);
+  }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange-deep); animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    position: relative; z-index: 1;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(64px, 12vw, 128px);
+    font-weight: 800; line-height: 0.9; letter-spacing: -4px;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .hero h1 .accent { color: transparent; -webkit-text-stroke: 2px var(--orange-mid); }
+  .hero-sub {
+    position: relative; z-index: 1;
+    color: var(--muted); font-size: 16px; font-weight: 400;
+    max-width: 440px; line-height: 1.7; margin: 28px auto 36px;
+  }
+  .hero-sub strong { color: var(--orange-dark); font-weight: 600; }
+  .cta-row { position: relative; z-index: 1; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 600; padding: 12px 28px;
+    border-radius: 10px; text-decoration: none; cursor: pointer; border: none;
+    transition: transform 0.2s, box-shadow 0.2s; font-family: 'Inter', sans-serif;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-fill { background: linear-gradient(135deg, var(--orange-mid), var(--orange-dark)); color: #fff; box-shadow: 0 6px 20px rgba(200,100,30,0.3); }
+  .btn-fill:hover { box-shadow: 0 10px 28px rgba(200,100,30,0.4); }
+  .btn-outline { background: #fff; color: var(--orange-dark); border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(200,100,30,0.08); }
+
+  .shortcut {
+    position: relative; z-index: 1;
+    margin-top: 40px; color: var(--muted); font-size: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .kbd { background: #fff; border: 1.5px solid var(--border); border-radius: 6px; padding: 3px 9px; font-family: monospace; font-size: 12px; color: var(--orange-dark); font-weight: 700; box-shadow: 0 2px 0 var(--border); }
+
+  .preview-section { display: flex; justify-content: center; padding: 20px 24px 80px; }
+  .menu-preview {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+    width: 270px; overflow: hidden;
+    box-shadow: 0 40px 80px rgba(200,100,30,0.12), 0 8px 20px rgba(200,100,30,0.06);
+    transform: rotate(-1deg); transition: transform 0.3s;
+  }
+  .menu-preview:hover { transform: rotate(0deg) scale(1.02); }
+  .mp-bar { background: linear-gradient(135deg, #fff3e0, #ffe0b2); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--border); }
+  .mp-title { color: var(--orange-dark); font-weight: 800; font-size: 14px; }
+  .mp-label { padding: 9px 16px 3px; font-size: 9px; font-weight: 700; color: #e0a878; letter-spacing: 2px; text-transform: uppercase; }
+  .mp-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #fff5ea; transition: background 0.15s; }
+  .mp-row:hover { background: #fff8f0; }
+  .mp-ico { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .mp-name { font-size: 12px; font-weight: 600; color: #7a3a0a; }
+  .mp-desc { font-size: 10px; color: #d4956a; margin-top: 1px; }
+  .mp-foot { padding: 9px; font-size: 9px; color: #e0c0a0; text-align: center; letter-spacing: 1px; background: #fff8f0; border-top: 1px solid #ffe0c0; }
+
+  section { scroll-margin-top: 80px; }
+
+  .features { padding: 100px 24px; max-width: 1000px; margin: 0 auto; }
+  .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange-deep); margin-bottom: 14px; }
+  .section-h { font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -1px; color: var(--text); margin-bottom: 56px; line-height: 1.1; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .card { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 24px; transition: transform 0.2s, box-shadow 0.2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(200,100,30,0.09); }
+  .card-icon { font-size: 22px; margin-bottom: 16px; }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .steps-section { padding: 100px 24px; background: var(--orange-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .steps-inner { max-width: 760px; margin: 0 auto; }
+  .steps { margin-top: 48px; }
+  .step { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+  .step:last-child { border-bottom: none; }
+  .step-n { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: var(--border); width: 48px; flex-shrink: 0; line-height: 1; }
+  .step h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .step p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .install { padding: 120px 24px; text-align: center; }
+  .install h2 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 56px); font-weight: 800; letter-spacing: -1.5px; color: var(--text); margin-bottom: 14px; }
+  .install p { color: var(--muted); font-size: 15px; margin-bottom: 40px; }
+  .install-box { display: inline-block; text-align: left; background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 36px 40px; box-shadow: 0 20px 56px rgba(200,100,30,0.09); }
+  .install-box pre { background: var(--orange-light); border: 1px solid var(--border); border-radius: 8px; padding: 14px 20px; font-family: monospace; font-size: 13px; color: var(--orange-dark); margin-bottom: 24px; white-space: pre-wrap; line-height: 1.6; }
+
+  footer { padding: 28px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--orange-dark); font-size: 15px; }
+
+  @media(max-width:600px){
+    nav{padding:14px 20px;}
+    .nav-links{display:none;}
+    .hero h1{letter-spacing:-2px;}
+    footer{flex-direction:column;gap:8px;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="scrollTo({top:0,behavior:'smooth'})">🍦 Vanilla</div>
+  <div class="nav-links">
+    <a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Features</a>
+    <a onclick="document.getElementById('steps').scrollIntoView({behavior:'smooth'})">Setup</a>
+    <a onclick="document.getElementById('install').scrollIntoView({behavior:'smooth'})">Install</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag"><span class="dot"></span> ClickUp Utility</div>
+  <h1>Vanilla<br><span class="accent">Client</span></h1>
+  <p class="hero-sub">Account setup on ClickUp, fully automated. Open the menu, hit a button, and before you know it you're chatting with <strong>Claude Opus 4.8</strong> — one of the most capable AI models out there.</p>
+  <div class="cta-row">
+    <button class="btn btn-fill" onclick="document.getElementById('install').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    <button class="btn btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Features</button>
+  </div>
+  <div class="shortcut">Toggle with <span class="kbd">Right Shift</span></div>
+</section>
+
+<div class="preview-section">
+  <div class="menu-preview">
+    <div class="mp-bar"><div class="mp-title">🍦 Vanilla Client</div><div style="color:#e08030">✕</div></div>
+    <div class="mp-label">Tools</div>
+    <div class="mp-row">
+      <div class="mp-ico" style="background:linear-gradient(135deg,#ffe0b2,#f4a460)">👤</div>
+      <div><div class="mp-name">Account Gen</div><div class="mp-desc">Fill credentials automatically</div></div>
+    </div>
+    <div class="mp-row">
+      <div class="mp-ico" style="background:linear-gradient(135deg,#ffd0a0,#e08030)">🚀</div>
+      <div><div class="mp-name">Auto Setup</div><div class="mp-desc">Click through team setup</div></div>
+    </div>
+    <div class="mp-label">Inbox</div>
+    <div class="mp-row">
+      <div class="mp-ico" style="background:linear-gradient(135deg,#ffe8d0,#f4c090)">📬</div>
+      <div><div class="mp-name">Show Inbox</div><div class="mp-desc">View verification emails</div></div>
+    </div>
+    <div class="mp-foot">RIGHT SHIFT TO TOGGLE · DRAG TO MOVE</div>
+  </div>
+</div>
+
+<section class="features" id="features">
+  <div class="eyebrow">What it does</div>
+  <h2 class="section-h">Less clicking.<br>More accounts.</h2>
+  <div class="grid">
+    <div class="card"><div class="card-icon">👤</div><div class="card-title">Account Gen</div><div class="card-desc">Generates credentials and fills them into the signup form instantly — no typing.</div></div>
+    <div class="card"><div class="card-icon">🚀</div><div class="card-title">Auto Setup</div><div class="card-desc">Clicks through every step of the ClickUp team setup flow with precise timing.</div></div>
+    <div class="card"><div class="card-icon">📬</div><div class="card-title">Built-in Inbox</div><div class="card-desc">Verification codes show up highlighted with a one-click copy button.</div></div>
+    <div class="card"><div class="card-icon">🔄</div><div class="card-title">Auto Refresh</div><div class="card-desc">Inbox updates automatically so you never have to manually check.</div></div>
+    <div class="card"><div class="card-icon">🖱️</div><div class="card-title">Draggable Menu</div><div class="card-desc">Floating mod-style menu. Drag it anywhere, hide it with Right Shift.</div></div>
+    <div class="card"><div class="card-icon">⚡</div><div class="card-title">Fast</div><div class="card-desc">Full account creation in under 30 seconds from menu open to done.</div></div>
+  </div>
+</section>
+
+<section class="steps-section" id="steps">
+  <div class="steps-inner">
+    <div class="eyebrow">How it works</div>
+    <h2 class="section-h">Three steps.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div><h3>Install Tampermonkey</h3><p>Get the Tampermonkey extension for Chrome or Firefox. Free, takes 10 seconds.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div><h3>Add the script</h3><p>Create a new userscript, paste in the Vanilla Client code, and save.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div><h3>Press Right Shift on ClickUp</h3><p>Go to app.clickup.com, hit Right Shift, click Account Gen then Auto Setup. Check inbox for your code and you're in.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <h2>Install it.</h2>
+  <p>About a minute to set up.</p>
+  <div class="install-box">
+    <pre>1. Get Tampermonkey (Chrome or Firefox)
+2. Tampermonkey icon → Create new script
+3. Delete the default code
+4. Paste the Vanilla Client script
+5. Ctrl+S to save
+6. Go to app.clickup.com
+7. Press Right Shift</pre>
+    <a href="https://www.tampermonkey.net/" target="_blank" class="btn btn-fill">Get Tampermonkey →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">🍦 Vanilla Client</div>
+  <div>Personal use only · Not affiliated with ClickUp</div>
+</footer>
+
+</body>
+</html>
