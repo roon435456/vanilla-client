@@ -128,6 +128,7 @@
   .install p { color: var(--muted); font-size: 15px; margin-bottom: 40px; }
   .install-box { display: inline-block; text-align: left; background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 36px 40px; box-shadow: 0 20px 56px rgba(200,100,30,0.09); }
   .install-box pre { background: var(--orange-light); border: 1px solid var(--border); border-radius: 8px; padding: 14px 20px; font-family: monospace; font-size: 13px; color: var(--orange-dark); margin-bottom: 24px; white-space: pre-wrap; line-height: 1.6; }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
   footer { padding: 28px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; }
   .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--orange-dark); font-size: 15px; }
@@ -156,7 +157,7 @@
   <h1>Vanilla<br><span class="accent">Client</span></h1>
   <p class="hero-sub">Account setup on ClickUp, fully automated. Open the menu, hit a button, and before you know it you're chatting with <strong>Claude Opus 4.8</strong> — one of the most capable AI models out there.</p>
   <div class="cta-row">
-    <button class="btn btn-fill" onclick="document.getElementById('install').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    <a href="https://raw.githubusercontent.com/roon435456/vanilla-client/main/vanilla.user.js" class="btn btn-fill">Install Script</a>
     <button class="btn btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Features</button>
   </div>
   <div class="shortcut">Toggle with <span class="kbd">Right Shift</span></div>
@@ -207,7 +208,7 @@
       </div>
       <div class="step">
         <div class="step-n">02</div>
-        <div><h3>Add the script</h3><p>Create a new userscript, paste in the Vanilla Client code, and save.</p></div>
+        <div><h3>Install the script</h3><p>Click Install Script above — Tampermonkey will pop up an install prompt automatically.</p></div>
       </div>
       <div class="step">
         <div class="step-n">03</div>
@@ -219,16 +220,17 @@
 
 <section class="install" id="install">
   <h2>Install it.</h2>
-  <p>About a minute to set up.</p>
+  <p>One click. Tampermonkey handles the rest.</p>
   <div class="install-box">
     <pre>1. Get Tampermonkey (Chrome or Firefox)
-2. Tampermonkey icon → Create new script
-3. Delete the default code
-4. Paste the Vanilla Client script
-5. Ctrl+S to save
-6. Go to app.clickup.com
-7. Press Right Shift</pre>
-    <a href="https://www.tampermonkey.net/" target="_blank" class="btn btn-fill">Get Tampermonkey →</a>
+2. Click Install Script below
+3. Confirm in the Tampermonkey prompt
+4. Go to app.clickup.com
+5. Press Right Shift</pre>
+    <div class="btn-row">
+      <a href="https://raw.githubusercontent.com/roon435456/vanilla-client/main/vanilla.user.js" class="btn btn-fill">⬇ Install Script</a>
+      <a href="https://www.tampermonkey.net/" target="_blank" class="btn btn-outline">Get Tampermonkey →</a>
+    </div>
   </div>
 </section>
 
