@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vanilla Client</title>
+
+<!-- Discord embed meta tags -->
+<meta property="og:title" content="🍦 Vanilla Client">
+<meta property="og:description" content="ClickUp account setup, fully automated. Account Gen, Auto Setup, built-in inbox — all in one draggable menu. Press Right Shift to open.">
+<meta property="og:url" content="https://roon435456.github.io/vanilla-client">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f4a460">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="🍦 Vanilla Client">
+<meta name="twitter:description" content="ClickUp account setup, fully automated. Account Gen, Auto Setup, built-in inbox — all in one draggable menu.">
+
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,7 +61,6 @@
   }
   .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange-deep); animation: blink 2s infinite; }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-
   .hero h1 {
     position: relative; z-index: 1;
     font-family: 'Syne', sans-serif;
@@ -76,7 +86,6 @@
   .btn-fill { background: linear-gradient(135deg, var(--orange-mid), var(--orange-dark)); color: #fff; box-shadow: 0 6px 20px rgba(200,100,30,0.3); }
   .btn-fill:hover { box-shadow: 0 10px 28px rgba(200,100,30,0.4); }
   .btn-outline { background: #fff; color: var(--orange-dark); border: 1.5px solid var(--border); box-shadow: 0 2px 8px rgba(200,100,30,0.08); }
-
   .shortcut {
     position: relative; z-index: 1;
     margin-top: 40px; color: var(--muted); font-size: 12px;
@@ -114,20 +123,50 @@
   .card-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
   .card-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
 
-  .steps-section { padding: 100px 24px; background: var(--orange-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .steps-inner { max-width: 760px; margin: 0 auto; }
-  .steps { margin-top: 48px; }
-  .step { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
-  .step:last-child { border-bottom: none; }
-  .step-n { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: var(--border); width: 48px; flex-shrink: 0; line-height: 1; }
-  .step h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-  .step p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .tutorial { padding: 100px 24px; background: var(--orange-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .tutorial-inner { max-width: 760px; margin: 0 auto; }
+  .tut-steps { margin-top: 48px; display: flex; flex-direction: column; gap: 16px; }
+  .tut-step {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 20px 24px; display: flex; gap: 20px; align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+  .tut-step:hover { box-shadow: 0 8px 24px rgba(200,100,30,0.08); }
+  .tut-num { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--orange-mid); flex-shrink: 0; width: 36px; line-height: 1; margin-top: 2px; }
+  .tut-content h3 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .tut-content p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .tut-tag { display: inline-block; margin-top: 8px; background: var(--orange-light); border: 1px solid var(--border); color: var(--orange-dark); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .arrow { text-align: center; color: var(--border); font-size: 20px; margin: -4px 0; }
 
+  /* INSTALL PAGE */
   .install { padding: 120px 24px; text-align: center; }
   .install h2 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 56px); font-weight: 800; letter-spacing: -1.5px; color: var(--text); margin-bottom: 14px; }
-  .install p { color: var(--muted); font-size: 15px; margin-bottom: 40px; }
-  .install-box { display: inline-block; text-align: left; background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 36px 40px; box-shadow: 0 20px 56px rgba(200,100,30,0.09); }
-  .install-box pre { background: var(--orange-light); border: 1px solid var(--border); border-radius: 8px; padding: 14px 20px; font-family: monospace; font-size: 13px; color: var(--orange-dark); margin-bottom: 24px; white-space: pre-wrap; line-height: 1.6; }
+  .install > p { color: var(--muted); font-size: 15px; margin-bottom: 40px; }
+  .install-box { display: inline-block; text-align: left; background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 36px 40px; box-shadow: 0 20px 56px rgba(200,100,30,0.09); max-width: 600px; width: 100%; }
+  .install-steps { margin-bottom: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .install-step { display: flex; gap: 14px; align-items: flex-start; }
+  .install-step-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 15px; color: var(--orange-mid); flex-shrink: 0; width: 24px; }
+  .install-step p { font-size: 13px; color: var(--muted); line-height: 1.5; padding-top: 1px; }
+  .install-step strong { color: var(--text); }
+
+  /* SCRIPT BOX */
+  .script-box { background: var(--orange-light); border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 20px; overflow: hidden; }
+  .script-box-header { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+  .script-box-title { font-size: 12px; font-weight: 600; color: var(--orange-dark); }
+  .copy-btn {
+    background: linear-gradient(135deg, var(--orange-mid), var(--orange-dark));
+    color: #fff; border: none; border-radius: 6px; padding: 5px 14px;
+    font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .copy-btn:hover { opacity: 0.85; }
+  .script-preview {
+    padding: 14px 16px; font-family: monospace; font-size: 12px;
+    color: var(--orange-dark); max-height: 140px; overflow-y: auto;
+    white-space: pre; line-height: 1.5;
+  }
+  .loading-text { color: var(--muted); font-size: 13px; padding: 14px 16px; font-style: italic; }
+
   .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
   footer { padding: 28px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; }
@@ -137,6 +176,7 @@
     nav{padding:14px 20px;}
     .nav-links{display:none;}
     .hero h1{letter-spacing:-2px;}
+    .install-box{padding:24px 20px;}
     footer{flex-direction:column;gap:8px;text-align:center;}
   }
 </style>
@@ -147,7 +187,7 @@
   <div class="nav-logo" onclick="scrollTo({top:0,behavior:'smooth'})">🍦 Vanilla</div>
   <div class="nav-links">
     <a onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Features</a>
-    <a onclick="document.getElementById('steps').scrollIntoView({behavior:'smooth'})">Setup</a>
+    <a onclick="document.getElementById('tutorial').scrollIntoView({behavior:'smooth'})">Tutorial</a>
     <a onclick="document.getElementById('install').scrollIntoView({behavior:'smooth'})">Install</a>
   </div>
 </nav>
@@ -157,7 +197,7 @@
   <h1>Vanilla<br><span class="accent">Client</span></h1>
   <p class="hero-sub">Account setup on ClickUp, fully automated. Open the menu, hit a button, and before you know it you're chatting with <strong>Claude Opus 4.8</strong> — one of the most capable AI models out there.</p>
   <div class="cta-row">
-    <a href="https://raw.githubusercontent.com/roon435456/vanilla-client/main/vanilla.user.js" class="btn btn-fill">Install Script</a>
+    <button class="btn btn-fill" onclick="document.getElementById('install').scrollIntoView({behavior:'smooth'})">⬇ Install Script</button>
     <button class="btn btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Features</button>
   </div>
   <div class="shortcut">Toggle with <span class="kbd">Right Shift</span></div>
@@ -197,22 +237,44 @@
   </div>
 </section>
 
-<section class="steps-section" id="steps">
-  <div class="steps-inner">
-    <div class="eyebrow">How it works</div>
-    <h2 class="section-h">Three steps.</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-n">01</div>
-        <div><h3>Install Tampermonkey</h3><p>Get the Tampermonkey extension for Chrome or Firefox. Free, takes 10 seconds.</p></div>
+<section class="tutorial" id="tutorial">
+  <div class="tutorial-inner">
+    <div class="eyebrow">How to use it</div>
+    <h2 class="section-h">Step by step.</h2>
+    <div class="tut-steps">
+      <div class="tut-step">
+        <div class="tut-num">1</div>
+        <div class="tut-content"><h3>Open the menu</h3><p>Go to app.clickup.com/signup and press Right Shift. The Vanilla Client menu pops up.</p><span class="tut-tag">⇧ Right Shift</span></div>
       </div>
-      <div class="step">
-        <div class="step-n">02</div>
-        <div><h3>Install the script</h3><p>Click Install Script above — Tampermonkey will pop up an install prompt automatically.</p></div>
+      <div class="arrow">↓</div>
+      <div class="tut-step">
+        <div class="tut-num">2</div>
+        <div class="tut-content"><h3>Hit Account Gen</h3><p>Click Account Gen in the menu. It fills in your email, username, and password automatically.</p><span class="tut-tag">👤 Account Gen</span></div>
       </div>
-      <div class="step">
-        <div class="step-n">03</div>
-        <div><h3>Press Right Shift on ClickUp</h3><p>Go to app.clickup.com, hit Right Shift, click Account Gen then Auto Setup. Check inbox for your code and you're in.</p></div>
+      <div class="arrow">↓</div>
+      <div class="tut-step">
+        <div class="tut-num">3</div>
+        <div class="tut-content"><h3>Press Sign Up</h3><p>Hit the Sign Up button on ClickUp. A verification code gets sent to your generated inbox.</p><span class="tut-tag">Sign Up →</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="tut-step">
+        <div class="tut-num">4</div>
+        <div class="tut-content"><h3>Check your inbox</h3><p>The inbox panel opens automatically. Wait a few seconds — the code shows up big and bold with a copy button.</p><span class="tut-tag">📬 Show Inbox</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="tut-step">
+        <div class="tut-num">5</div>
+        <div class="tut-content"><h3>Enter the code</h3><p>Copy the code and paste it into the ClickUp verification box. You're now signed in.</p><span class="tut-tag">📋 Copy Code</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="tut-step">
+        <div class="tut-num">6</div>
+        <div class="tut-content"><h3>Run Auto Setup</h3><p>ClickUp says "Let's get you set up" — that's your cue. Press Right Shift, click Auto Setup and it handles the whole flow.</p><span class="tut-tag">🚀 Auto Setup</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="tut-step">
+        <div class="tut-num">7</div>
+        <div class="tut-content"><h3>You're in</h3><p>Done. You're inside ClickUp ready to go.</p><span class="tut-tag">✅ Done</span></div>
       </div>
     </div>
   </div>
@@ -220,15 +282,28 @@
 
 <section class="install" id="install">
   <h2>Install it.</h2>
-  <p>One click. Tampermonkey handles the rest.</p>
+  <p>Get Tampermonkey first, then copy the script below.</p>
   <div class="install-box">
-    <pre>1. Get Tampermonkey (Chrome or Firefox)
-2. Click Install Script below
-3. Confirm in the Tampermonkey prompt
-4. Go to app.clickup.com
-5. Press Right Shift</pre>
+    <div class="install-steps">
+      <div class="install-step"><div class="install-step-num">1</div><p>Install <strong>Tampermonkey</strong> for <a href="https://chrome.google.com/webstore/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo" target="_blank" style="color:var(--orange-dark)">Chrome</a> or <a href="https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/" target="_blank" style="color:var(--orange-dark)">Firefox</a></p></div>
+      <div class="install-step"><div class="install-step-num">2</div><p>Click the Tampermonkey icon → <strong>Create new script</strong></p></div>
+      <div class="install-step"><div class="install-step-num">3</div><p><strong>Delete</strong> the default code in the editor</p></div>
+      <div class="install-step"><div class="install-step-num">4</div><p>Copy the script below and <strong>paste it</strong> into the editor</p></div>
+      <div class="install-step"><div class="install-step-num">5</div><p>Press <strong>Ctrl+S</strong> to save</p></div>
+      <div class="install-step"><div class="install-step-num">6</div><p>Go to <strong>app.clickup.com/signup</strong> and press <strong>Right Shift</strong></p></div>
+    </div>
+
+    <div class="script-box">
+      <div class="script-box-header">
+        <span class="script-box-title">vanilla.user.js</span>
+        <button class="copy-btn" onclick="copyScript()">📋 Copy Script</button>
+      </div>
+      <div id="script-content" class="script-preview">
+        <span class="loading-text">Loading script...</span>
+      </div>
+    </div>
+
     <div class="btn-row">
-      <a href="https://raw.githubusercontent.com/roon435456/vanilla-client/main/vanilla.user.js" class="btn btn-fill">⬇ Install Script</a>
       <a href="https://www.tampermonkey.net/" target="_blank" class="btn btn-outline">Get Tampermonkey →</a>
     </div>
   </div>
@@ -238,6 +313,33 @@
   <div class="footer-logo">🍦 Vanilla Client</div>
   <div>Personal use only · Not affiliated with ClickUp</div>
 </footer>
+
+<script>
+  let scriptText = '';
+
+  async function loadScript() {
+    const el = document.getElementById('script-content');
+    try {
+      const res = await fetch('https://raw.githubusercontent.com/roon435456/vanilla-client/main/vanilla.user.js');
+      if (!res.ok) throw new Error();
+      scriptText = await res.text();
+      el.textContent = scriptText;
+    } catch (e) {
+      el.innerHTML = '<span style="color:#c0622a;font-style:italic">Could not load script — check your GitHub repo is public and the file exists.</span>';
+    }
+  }
+
+  function copyScript() {
+    if (!scriptText) return;
+    navigator.clipboard.writeText(scriptText).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => btn.textContent = '📋 Copy Script', 2000);
+    });
+  }
+
+  loadScript();
+</script>
 
 </body>
 </html>
